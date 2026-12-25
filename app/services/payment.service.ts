@@ -1,11 +1,12 @@
 import axios from "axios";
 
-async function paymentDone(rideData: any, data: any, payment_id: string, order: string, cookie: string) {
+async function paymentDone(rideData: any, data: any, payment_id: string, razorpay_signature: string, order: string, cookie: string) {
     try {
-        const res = await axios.post("http://localhost:4000/user/rides/payment",
+        const send = () => axios.post("http://localhost:4000/payment/orders/verify",
             {
                 fare: rideData.fare,
                 payment_id,
+                razorpay_signature,
                 orderId: data.razorpayOrder.id,
                 order,
                 rideId: rideData.rideId,
@@ -20,6 +21,14 @@ async function paymentDone(rideData: any, data: any, payment_id: string, order: 
                 validateStatus: status => true
             }
         );
+
+        let res = await send();
+
+        // 503 means the payment could not be settled yet and is safe to send again
+        for (let attempt = 1; attempt < 3 && res.status === 503; attempt++) {
+            await new Promise(resolve => setTimeout(resolve, 2000));
+            res = await send();
+        }
 
         return res;
 

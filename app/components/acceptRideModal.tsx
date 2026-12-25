@@ -72,6 +72,15 @@ export default function AcceptRideModal() {
                     });
             }
 
+            else if (response.status !== 200) {
+                toast.error("Could not accept the ride, try again!", {
+                    type: "error",
+                    hideProgressBar: true,
+                    autoClose: 1500,
+                    position: "top-center"
+                });
+            }
+
         } catch (error) {
             toast.error("Internal server error", {
                 type: "error",
