@@ -8,6 +8,7 @@ import getCurrentLocation from '../lib/getCurrentLocation';
 import getCoordinates from '../lib/getCoordinates';
 import { setDestinationCoordinates } from '../redux/slices/locationCoordinates';
 import findRide from '../services/findRide.service';
+import { setFare, setShowFare } from '../redux/slices/showFare';
 
 export default memo(function SearchBar({ coordinates }: { coordinates: { latitude: number, longitude: number } }) {
   const [availableLocation, setAvailableLocation] = useState([]);
@@ -100,12 +101,28 @@ export default memo(function SearchBar({ coordinates }: { coordinates: { latitud
     try {
       const response = await findRide(location, destination, cookie);
 
-      if (response.status === 200) {
-        console.log("response: ", response);
-        setShowLoading(false);
+      setShowLoading(false);
+
+      if (response.status !== 200) {
+        toast.error(response.data?.message ?? "Could not fetch fares!", {
+          type: "error",
+          hideProgressBar: true,
+          autoClose: 1500,
+          position: "top-center"
+        });
+        return;
       }
 
+      const fares = Object.entries<number>(response.data.fareDetails).map(([vehicle, price]) => ({
+        vehicle,
+        price
+      }));
+
+      dispatch(setFare(fares));
+      dispatch(setShowFare(true));
+
     } catch (error) {
+      setShowLoading(false);
       toast.error("Internal server error!", {
         type: "error",
         hideProgressBar: true,

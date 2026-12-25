@@ -20,6 +20,13 @@ export default function CompleteRideModal() {
                     autoClose: 1500,
                     position: "top-center"
                 });
+            } else {
+              toast.error("Could not complete the ride, try again!", {
+                type: "error",
+                hideProgressBar: true,
+                autoClose: 1500,
+                position: "top-center"
+              });
             }
 
         } catch (error) {

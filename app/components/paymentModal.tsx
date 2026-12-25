@@ -57,7 +57,7 @@ export default function PaymentModal() {
                     console.log("PAYMENT SIGNATURE::::::::: ", signature);
                     console.log("PAYMENT ORDER::::::::: ", order);
 
-                    const res = await paymentDone(rideData, data, payment_id, order, cookie);
+                    const res = await paymentDone(rideData, data, payment_id, signature, order, cookie);
 
                     if (res.status === 200) {
                         dispatch(setShowPaymentsModal(false));

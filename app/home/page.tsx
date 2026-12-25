@@ -49,8 +49,6 @@ export default function UserHomePage() {
     const rideData = useAppSelector(state => state.Rides.rideData);
     const {
         handleAcceptRide,
-        handleCaptainNotFound,
-        handleFareFetched,
         handlePaymentProcessed,
         handlePaymentRequest,
         handleRideCancelled,
@@ -185,9 +183,7 @@ export default function UserHomePage() {
 
     useEffect(() => {
         if (socket) {
-            socket.on("fare-fetched", handleFareFetched)
             socket.on("accept-ride", handleAcceptRide);
-            socket.on("no-captain-found", handleCaptainNotFound);
             socket.on("ride-confirmed", handleRideConfirmed);
             socket.on("payment-request", handlePaymentRequest);
             socket.on("ride-cancelled", handleRideCancelled);
@@ -196,9 +192,7 @@ export default function UserHomePage() {
 
         return () => {
             if (socket) {
-                socket.off("fare-fetched", handleFareFetched);
                 socket.off("accept-ride", handleAcceptRide);
-                socket.off("no-captain-found", handleCaptainNotFound);
                 socket.off("ride-confirmed", handleRideConfirmed);
                 socket.off("payment-request", handlePaymentRequest);
                 socket.off("ride-cancelled", handleRideCancelled);

@@ -32,6 +32,16 @@ export default function FaresModal({ fares }: any) {
         console.log("working");
         dispatch(setShowFare(false));
 
+        if (response.data.captainsFound === 0) {
+          toast.error("Sorry! No captain available at the moment", {
+            type: "error",
+            hideProgressBar: true,
+            autoClose: 1500,
+            position: "top-center"
+          });
+          return;
+        }
+
         setTimeout(async () => {
           console.log("inside timeout");
 
@@ -50,6 +60,13 @@ export default function FaresModal({ fares }: any) {
 
         }, 30 * 1000);
 
+      } else {
+        toast.error(response.data?.message ?? "Try again in some time!", {
+          type: "error",
+          hideProgressBar: true,
+          autoClose: 1500,
+          position: "top-center"
+        });
       }
 
     } catch (error) {

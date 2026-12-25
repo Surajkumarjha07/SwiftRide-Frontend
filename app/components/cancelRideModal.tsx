@@ -27,6 +27,13 @@ export default function CancelRideModal() {
                 dispatch(setShowCancelRideModal(false));
                 dispatch(setShowChatBadge(false));
                 dispatch(setIsInRide(false));
+            } else {
+              toast.error("Could not cancel the ride, try again!", {
+                type: "error",
+                hideProgressBar: true,
+                autoClose: 1500,
+                position: "top-center"
+              });
             }
 
         } catch (error) {
