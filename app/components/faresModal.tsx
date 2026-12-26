@@ -24,16 +24,15 @@ export default function FaresModal({ fares }: any) {
 
   }
 
-  const handleConfirmRide = async (e: React.MouseEvent, vehicle: string, price: number) => {
+  const handleConfirmRide = async (e: React.MouseEvent, vehicle: string) => {
     e.preventDefault();
-    console.log(vehicle + " " + price);
 
     if (confirmingRef.current) return;
     confirmingRef.current = true;
     setConfirming(true);
 
     try {
-      const response = await confirmRide(vehicle, price, cookie);
+      const response = await confirmRide(vehicle, cookie);
 
       if (response.status === 200) {
         console.log("working");
@@ -108,7 +107,7 @@ export default function FaresModal({ fares }: any) {
                 <p className='font-medium text-lg'> {vehicle.charAt(0).toUpperCase() + vehicle.slice(1)} </p>
                 <p className='font-medium text-sm text-gray-700'> <span> ₹ </span> {price} </p>
               </div>
-              <button className='text-white font-normal bg-gray-900 px-4 py-2 rounded-md cursor-pointer disabled:bg-gray-500 disabled:cursor-not-allowed' disabled={confirming} onClick={e => handleConfirmRide(e, vehicle, price)}>
+              <button className='text-white font-normal bg-gray-900 px-4 py-2 rounded-md cursor-pointer disabled:bg-gray-500 disabled:cursor-not-allowed' disabled={confirming} onClick={e => handleConfirmRide(e, vehicle)}>
                 Confirm
               </button>
             </div>

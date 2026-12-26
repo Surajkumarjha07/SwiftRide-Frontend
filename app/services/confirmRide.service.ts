@@ -1,10 +1,9 @@
 import axios from "axios";
 
-async function confirmRide(vehicle: string, price: number, cookie: string) {
+async function confirmRide(vehicle: string, cookie: string) {
     try {
         const response = await axios.post('http://localhost:4000/user/rides/confirm-ride', {
-            vehicle,
-            fare: price
+            vehicle
         },
             {
                 headers: {
