@@ -12,9 +12,7 @@ async function createPaymentOrder(rideData: any, cookie: string) {
 
         const data = await axios.post("http://localhost:4000/payment/orders/create-order",
             {
-                fare: rideData.fare,
                 rideId: rideData.rideId,
-                captainId: rideData.captainId,
                 provider: "razorpay",
             },
             {
