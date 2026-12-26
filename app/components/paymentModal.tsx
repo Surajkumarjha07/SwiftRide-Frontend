@@ -25,12 +25,10 @@ export default function PaymentModal() {
 
     const payNow = async (e: React.MouseEvent) => {
         e.preventDefault();
-        console.log("rideData: ", rideData);
 
         try {
             const data = await createPaymentOrder(rideData, cookie);
 
-            console.log("payment response: ", data);
 
             const razorpay_key_id = process.env.NEXT_PUBLIC_RAZORPAY_KEY_ID;
 
@@ -53,9 +51,6 @@ export default function PaymentModal() {
                     const signature = response.razorpay_signature;
                     const order = data.order;
 
-                    console.log("PAYMENT ID::::::::: ", payment_id);
-                    console.log("PAYMENT SIGNATURE::::::::: ", signature);
-                    console.log("PAYMENT ORDER::::::::: ", order);
 
                     const res = await paymentDone(rideData, data, payment_id, signature, order, cookie);
 

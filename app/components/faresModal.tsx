@@ -35,7 +35,6 @@ export default function FaresModal({ fares }: any) {
       const response = await confirmRide(vehicle, cookie);
 
       if (response.status === 200) {
-        console.log("working");
         dispatch(setShowFare(false));
 
         if (response.data.captainsFound === 0) {
@@ -49,11 +48,9 @@ export default function FaresModal({ fares }: any) {
         }
 
         setTimeout(async () => {
-          console.log("inside timeout");
 
           const response = await captainNotAssigned(cookie);
 
-          console.log("response: ", response);
 
           if (response.status === 204) {
             toast.error("No captain assigned! Try again", {

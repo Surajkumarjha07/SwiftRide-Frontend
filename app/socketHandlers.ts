@@ -13,7 +13,6 @@ export default function SocketHandlers() {
 
     const handleAcceptRide = ({ captain, rideData }: { captain: Object, rideData: Object }) => {
 
-        console.log("accept-ride: ", captain, rideData);
         const { pickUpLocation, rideId } = rideData as any;
 
         dispatch(addRide({ rideId, pickUpLocation }));
@@ -22,7 +21,6 @@ export default function SocketHandlers() {
     }
 
     const handleRideConfirmed = ({ rideData }: any) => {
-        console.log("ride confirmed: ", rideData);
 
         toast.success("Ride Confirmed!", {
             type: "success",
@@ -65,7 +63,6 @@ export default function SocketHandlers() {
     }
 
     const handlePaymentRequest = ({ rideData }: any) => {
-        console.log("get payment request: ", rideData);
 
         dispatch(setRideData(rideData));
         dispatch(setShowPaymentsModal(true));
