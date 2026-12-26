@@ -1,4 +1,4 @@
-import React from 'react'
+import React, { useRef, useState } from 'react'
 import { useAppDispatch, useAppSelector } from '../redux/hooks';
 import { setShowFare } from '../redux/slices/showFare';
 import { toast } from 'react-toastify';
@@ -9,6 +9,9 @@ import unConfirmedRide from '../services/unConfirmedRide.service';
 export default function FaresModal({ fares }: any) {
   const dispatch = useAppDispatch();
   const cookie = useAppSelector(state => state.Cookie.cookie);
+  // the ref blocks a second click at once, the state disables the buttons
+  const confirmingRef = useRef(false);
+  const [confirming, setConfirming] = useState(false);
 
   const handleUnConfirmedRide = async (e: React.MouseEvent) => {
     e.preventDefault();
@@ -24,6 +27,10 @@ export default function FaresModal({ fares }: any) {
   const handleConfirmRide = async (e: React.MouseEvent, vehicle: string, price: number) => {
     e.preventDefault();
     console.log(vehicle + " " + price);
+
+    if (confirmingRef.current) return;
+    confirmingRef.current = true;
+    setConfirming(true);
 
     try {
       const response = await confirmRide(vehicle, price, cookie);
@@ -76,6 +83,9 @@ export default function FaresModal({ fares }: any) {
         autoClose: 1500,
         position: "top-center"
       });
+    } finally {
+      confirmingRef.current = false;
+      setConfirming(false);
     }
 
   }
@@ -98,7 +108,7 @@ export default function FaresModal({ fares }: any) {
                 <p className='font-medium text-lg'> {vehicle.charAt(0).toUpperCase() + vehicle.slice(1)} </p>
                 <p className='font-medium text-sm text-gray-700'> <span> ₹ </span> {price} </p>
               </div>
-              <button className='text-white font-normal bg-gray-900 px-4 py-2 rounded-md cursor-pointer' onClick={e => handleConfirmRide(e, vehicle, price)}>
+              <button className='text-white font-normal bg-gray-900 px-4 py-2 rounded-md cursor-pointer disabled:bg-gray-500 disabled:cursor-not-allowed' disabled={confirming} onClick={e => handleConfirmRide(e, vehicle, price)}>
                 Confirm
               </button>
             </div>
@@ -107,7 +117,7 @@ export default function FaresModal({ fares }: any) {
 
 
         <div className='px-8 border-t'>
-          <button className='text-white w-full font-normal bg-red-500 px-4 py-2 block mx-auto rounded-md my-4 cursor-pointer' onClick={handleUnConfirmedRide}>
+          <button className='text-white w-full font-normal bg-red-500 px-4 py-2 block mx-auto rounded-md my-4 cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed' disabled={confirming} onClick={handleUnConfirmedRide}>
             Cancel
           </button>
         </div>
