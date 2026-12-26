@@ -119,7 +119,6 @@ export default function UserHomePage() {
         const interval = setInterval(async () => {
             navigator.geolocation.getCurrentPosition(async (pos) => {
                 const { latitude, longitude } = pos.coords;
-                console.log(latitude, longitude);
 
                 dispatch(setLocationCoordinates({ latitude, longitude }));
 
@@ -152,7 +151,6 @@ export default function UserHomePage() {
     useEffect(() => {
         navigator.geolocation.getCurrentPosition((pos) => {
             const { latitude, longitude } = pos.coords;
-            console.log(latitude, longitude);
 
             if (latitude && longitude) {
                 dispatch(setLocationCoordinates({ latitude, longitude }));
